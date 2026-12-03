@@ -61,6 +61,7 @@ function Lounge() {
       }>
         Exchange design ideas, give feedback, and explore conversations. These are local demo threads, not messages sent to other students.
       </PageHeader>
+      <p className="mb-6 rounded-md border bg-cream p-3 text-sm"><strong>Who can post?</strong> In this demo anyone using this browser can post and posts never leave it. A real version would limit posting to verified Howard students and let Studio Leads review or remove posts.</p>
       <ShowcaseChat />
       {newOpen && (
         <section className="mb-7 rounded-md border-2 border-ink bg-cream p-5" aria-labelledby="start-thread">

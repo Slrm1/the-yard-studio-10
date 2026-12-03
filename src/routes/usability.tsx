@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { CheckCircle2, Circle, RotateCcw, ArrowRight, Download, ShieldCheck } from "lucide-react";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
+import { ArrowLeft, Home, ArrowUp, CheckCircle2, Circle, RotateCcw, ArrowRight, Download, ShieldCheck } from "lucide-react";
 import { PageHeader, DemoBadge } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { actions, useAppState } from "@/lib/store";
@@ -140,6 +140,7 @@ function ScenarioCard({ scenario, number, consent }: { scenario: Scenario; numbe
 
 function Usability() {
   const { tasks } = useAppState();
+  const router = useRouter();
   const u = useUsability();
   const completed = MISSIONS.filter((m) => tasks[m.key]).length;
   const accessibilityDone = A11Y_SCENARIOS.filter((s) => u.scenarios[s.id]?.done).length;
@@ -166,10 +167,24 @@ function Usability() {
 
   return (
     <div className="mx-auto max-w-6xl min-w-0">
+      <div className="mb-4 flex flex-wrap gap-2">
+        <Button type="button" variant="outline" onClick={() => router.history.back()}><ArrowLeft aria-hidden /> Back</Button>
+        <Button asChild variant="outline"><Link to="/"><Home aria-hidden /> Home</Link></Button>
+      </div>
       <PageHeader eyebrow="Experience lab · local demonstration" title="Usability Test"
         actions={<DemoBadge>{completed} of 4 missions · {accessibilityDone} of 6 accessibility tasks</DemoBadge>}>
         Practice core student workflows and gather optional accessibility feedback. Completing a task is not the same as proving it was easy or WCAG compliant.
       </PageHeader>
+
+      <section className="mb-8 rounded-md border-2 border-ink bg-card p-5" aria-labelledby="how-it-works">
+        <h2 id="how-it-works" className="font-display text-3xl text-navy">How this test works: 4 steps</h2>
+        <ol className="mt-3 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
+          <li className="rounded-md border p-3"><strong>1. Agree.</strong> Read and tick the agreement below.</li>
+          <li className="rounded-md border p-3"><strong>2. Four missions.</strong> Do four short tasks in the app.</li>
+          <li className="rounded-md border p-3"><strong>3. Accessibility tasks.</strong> Try the optional accessibility checks.</li>
+          <li className="rounded-md border p-3"><strong>4. Survey.</strong> Share how it felt.</li>
+        </ol>
+      </section>
 
       <section className="mb-8 rounded-md border-2 border-ink bg-cream p-5" aria-labelledby="instructions">
         <h2 id="instructions" className="font-display text-3xl text-navy">Before testing</h2>
@@ -180,10 +195,16 @@ function Usability() {
           <li>Ask about difficulty, record barriers, and download results only with participant agreement.</li>
         </ol>
         <p className="mt-3 text-sm">No background recording, analytics upload, time estimates, or cross-user collaboration occurs. Notes remain in this browser until you export or clear them. Avoid storing identifiable or sensitive information.</p>
-        <label className="mt-4 flex items-start gap-3 rounded-md border bg-card p-3 text-sm font-medium">
+        <p className="mt-4 text-sm font-semibold">By ticking the box, the participant is agreeing that:</p>
+        <ul className="mt-1 list-disc space-y-1 pl-6 text-sm">
+          <li>This is a practice simulation only, not a real service.</li>
+          <li>Taking part is voluntary and they can stop at any time.</li>
+          <li>Their notes and ratings stay in this browser unless they export them.</li>
+        </ul>
+        <label className="mt-3 flex items-start gap-3 rounded-md border bg-card p-3 text-sm font-medium">
           <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--navy)]" checked={u.consent}
             onChange={(e) => usability.setConsent(e.target.checked)} />
-          The participant agreed to local collection of optional task notes and ratings.
+          I agree to the three points above.
         </label>
         {u.consent && (
           <div className="mt-4">
@@ -215,7 +236,10 @@ function Usability() {
             return (
               <article key={m.key} className="min-w-0 rounded-md border-2 border-ink bg-card p-5 shadow-block">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-display text-4xl text-cardinal">{m.number}</span>
+                  <span className="flex items-baseline gap-2">
+                    <span className="font-display text-4xl text-cardinal" aria-hidden>{m.number}</span>
+                    <span className="text-xs font-semibold uppercase tracking-wide">Mission {m.number} of 4</span>
+                  </span>
                   <span className="flex items-center gap-1.5 text-xs font-semibold">
                     {tasks[m.key] ? <CheckCircle2 className="h-5 w-5" aria-hidden /> : <Circle className="h-5 w-5" aria-hidden />}
                     {tasks[m.key] ? "Action completed" : "Not completed"}
@@ -350,6 +374,9 @@ function Usability() {
           }
         }}><RotateCcw aria-hidden /> Reset testing session</Button>
       </section>
+      <div className="mt-6">
+        <Button type="button" variant="outline" onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); document.getElementById("how-it-works")?.scrollIntoView?.({ block: "start" }); }}><ArrowUp aria-hidden /> Back to the top</Button>
+      </div>
       <p className="mt-6 flex items-start gap-2 text-sm text-muted-foreground">
         <ShieldCheck className="h-5 w-5 shrink-0" aria-hidden />
         <span>This application is an independent HCI demonstration, not an official Howard service. Accessibility test completion does not certify WCAG compliance.</span>

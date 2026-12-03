@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHeader } from "@/components/brand";
 import { Button } from "@/components/ui/button";
@@ -25,15 +25,28 @@ const SCENARIOS = [
 
 function Emergency() {
   const { drillActive, safetyStatus } = useAppState();
+  const router = useRouter();
   const [scn, setScn] = useState<(typeof SCENARIOS)[number]>(SCENARIOS[0]);
   const [sel, setSel] = useState<string | null>(scn.at);
   const place = LANDMARKS.find((l) => l.id === scn.at)!;
   return (
     <div className="mx-auto max-w-7xl">
       <SimulationBanner />
+      <div className="mb-4 flex flex-wrap gap-2">
+        <Button type="button" variant="outline" onClick={() => router.history.back()}>← Back</Button>
+        <Button asChild variant="outline"><Link to="/">Exit to Home</Link></Button>
+      </div>
       <PageHeader eyebrow="Preparedness practice · educational" title="Emergency mode" actions={<OfficialMapLink />}>
         Pick a practice scenario set at a real campus landmark. No routes are suggested; follow posted signs and staff in a real event.
       </PageHeader>
+      <section aria-labelledby="how-practice" className="mb-6 rounded-md border bg-cream p-4">
+        <h2 id="how-practice" className="font-display text-2xl text-navy">How to use practice mode: 3 steps</h2>
+        <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
+          <li>Pick a practice scenario below.</li>
+          <li>Read the steps and look at the landmark on the map.</li>
+          <li>Try the practice drill or status buttons. Nobody is notified.</li>
+        </ol>
+      </section>
       <div role="tablist" aria-label="Practice scenarios" className="mb-6 flex flex-wrap gap-2">
         {SCENARIOS.map((s) => (
           <Button key={s.id} role="tab" aria-selected={scn.id === s.id} variant={scn.id === s.id ? "default" : "outline"} onClick={() => { setScn(s); setSel(s.at); }}>{s.title}</Button>
