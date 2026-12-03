@@ -181,3 +181,21 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+
+/* ---------- Bison Guide robot preview (/robots) ----------
+   Mirrors the robot's commanded LED pattern. Timing comes from the backend
+   (min 0.35 s per color, so never more than 3 flashes per second). */
+.robot-led { fill: var(--led-a); }
+.robot-led-glow { opacity: 0.35; filter: blur(10px); }
+.robot-led-flash { animation: robot-led-flash var(--led-cycle, 1s) step-end infinite; }
+.robot-led-pulse { animation: robot-led-pulse var(--led-period, 1s) ease-in-out infinite alternate; }
+.robot-rolling { animation: robot-rolling 0.9s ease-in-out infinite; }
+@keyframes robot-led-flash { 0% { fill: var(--led-a); } 50% { fill: var(--led-b); } }
+@keyframes robot-led-pulse { from { fill: var(--led-a); } to { fill: var(--led-b); } }
+@keyframes robot-rolling { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .robot-led-flash, .robot-led-pulse, .robot-rolling { animation: none !important; }
+}
+html[data-motion="reduce"] .robot-led-flash,
+html[data-motion="reduce"] .robot-led-pulse,
+html[data-motion="reduce"] .robot-rolling { animation: none !important; }

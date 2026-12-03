@@ -69,7 +69,7 @@ function Emergency() {
             </p>
           </section>
           <MapPanel selectedId={sel} onSelect={setSel} highlightIds={[scn.at]} className="h-[50vh] min-h-[320px]" />
-          <p className="text-sm">Want to rehearse robot assistance? <Link to="/robots" className="text-cardinal underline">Open the Robot Simulator</Link>.</p>
+          <p className="text-sm">See how the campus safety robot responds: <Link to="/robots" className="text-cardinal underline">Open Bison Guide robot controls</Link>.</p>
         </div>
         <aside aria-label="Landmarks"><LandmarkDirectory selectedId={sel} onSelect={setSel} /></aside>
       </div>

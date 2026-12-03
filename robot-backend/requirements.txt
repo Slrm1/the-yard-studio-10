@@ -1,0 +1,7 @@
+# Bison Guide robot backend — Python 3.11+ (tested with 3.14 on Windows)
+fastapi>=0.115
+uvicorn>=0.30
+spherov2>=0.12
+bleak>=0.22
+# tests only (fastapi.testclient)
+httpx>=0.27

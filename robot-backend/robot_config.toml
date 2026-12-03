@@ -1,0 +1,137 @@
+# =============================================================================
+#  Bison Guide — robot calibration
+# =============================================================================
+#  This file is re-read every time a scenario starts, so you can edit it right
+#  before presenting WITHOUT restarting the backend. (Bluetooth settings are
+#  read when you press Connect.) If the file has a typo, the backend keeps the
+#  last good settings and writes the error to the activity log.
+#
+#  Units
+#    heading   degrees, 0 = the direction the robot is aimed (blue tail light
+#              facing you), 90 = right, 180 = back toward you, 270 = left
+#    speed     0–255 (Sphero units). "normal" / "emergency" use the values in
+#              [movement]; you can also put a number.
+#    duration  seconds
+#    colors    [red, green, blue], each 0–255
+#
+#  Nothing here measures the room. A finished route only means the robot ran
+#  its programmed moves; it does NOT mean anyone has reached safety.
+# =============================================================================
+
+[bluetooth]
+device_name = "SK-8730"
+address = "E0:16:5D:AC:87:30"
+connect_timeout_seconds = 20     # per attempt; raise to 30–40 if Windows is slow
+scan_timeout_seconds = 8         # used only if connecting by address fails
+connect_attempts = 2
+
+[movement]
+normal_speed = 60
+emergency_speed = 90
+heading_offset = 0               # added to every heading below; use it to re-aim
+                                 # the whole demo without editing each route
+pause_between_legs_seconds = 0.4
+
+# ---- Routes ------------------------------------------------------------------
+# Each leg: { heading, speed, duration, label }. Keep legs short for a desk demo.
+
+[routes.safe_walk]
+legs = [
+  { heading = 0,   speed = "normal", duration = 1.5, label = "Leaving the library" },
+  { heading = 90,  speed = "normal", duration = 1.2, label = "Turning toward the residence hall" },
+  { heading = 0,   speed = "normal", duration = 1.5, label = "Final stretch" },
+]
+
+[routes.shelter]
+legs = [
+  { heading = 270, speed = "emergency", duration = 1.2, label = "Heading toward shelter area" },
+  { heading = 0,   speed = "emergency", duration = 1.5, label = "Continuing to designated shelter point" },
+]
+
+[routes.medical]
+legs = [
+  { heading = 0, speed = "normal", duration = 1.0, label = "Moving to demonstration point" },
+]
+
+[routes.hazard]
+legs = [
+  { heading = 180, speed = "normal", duration = 1.2, label = "Backing away from simulated hazard" },
+]
+
+# ---- Lighting ----------------------------------------------------------------
+# pattern: "steady" | "flash" (alternate between colors) | "pulse" (fade
+# between colors). period = seconds per color step. Periods shorter than 0.35 s
+# are raised to 0.35 s automatically (stays under 3 flashes per second).
+
+[lighting.standby]
+pattern = "steady"
+colors = [[0, 70, 255]]
+
+[lighting.safe_walk]
+pattern = "steady"
+colors = [[0, 70, 255]]
+
+[lighting.safe_walk_complete]
+pattern = "flash"
+colors = [[0, 220, 60], [0, 0, 0]]
+period = 0.5
+seconds = 4                      # how long to flash green, then hold steady green
+
+[lighting.active_threat]
+pattern = "flash"
+colors = [[255, 0, 0], [0, 0, 0]]
+period = 0.5                     # 1 flash per second — recognizable, not a strobe
+seconds = 20                     # then holds steady red until Stop / Reset
+
+[lighting.severe_weather]
+pattern = "pulse"
+colors = [[255, 190, 0], [60, 40, 0]]
+period = 1.0
+
+[lighting.medical_emergency]
+pattern = "flash"
+colors = [[150, 0, 255], [255, 255, 255]]
+period = 0.6
+seconds = 10
+
+[lighting.hazardous_spill]
+pattern = "flash"
+colors = [[255, 100, 0], [0, 0, 0]]
+period = 0.6
+seconds = 10
+
+[lighting.stopped]
+pattern = "steady"
+colors = [[0, 0, 0]]             # LED off when Stop is pressed
+
+# ---- Sounds (played through the laptop speakers) -------------------------------
+# notes = [[frequency_hz, milliseconds], ...]; frequency 0 = silence.
+# repeat = how many times to play the phrase. volume 0.0–1.0.
+
+[sounds]
+enabled = true
+volume = 0.5
+
+[sounds.safe_walk]
+notes = [[784, 140], [988, 140], [1319, 260]]
+repeat = 1
+
+[sounds.safe_walk_complete]
+notes = [[1047, 120], [1319, 120], [1568, 240]]
+repeat = 1
+
+[sounds.active_threat]
+notes = [[880, 350], [660, 350], [0, 150]]
+repeat = 4
+
+[sounds.severe_weather]
+notes = [[520, 600], [0, 250], [520, 600], [0, 600]]
+repeat = 2
+
+[sounds.medical_emergency]
+notes = [[1200, 160], [0, 90], [1200, 160], [0, 400]]
+repeat = 3
+
+[sounds.hazardous_spill]
+notes = [[700, 250], [500, 450], [0, 300]]
+repeat = 2

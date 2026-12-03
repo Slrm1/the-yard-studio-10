@@ -1,3 +1,5 @@
+> **Bison Guide robot demo:** see [robot-backend/README.md](robot-backend/README.md) to run the `/robots` page with the physical Sphero SPRK+ (or simulation mode). Quick start on Windows: double-click `start-demo.bat`.
+
 # The Yard Studio (10)
 
 https://lovable.dev/projects/72abc57c-d854-4fa2-b41e-0b619d3fc9de

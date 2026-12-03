@@ -28,7 +28,7 @@ const NAV = [
 const SAFETY = [
   { to: "/emergency", label: "Emergency Mode", icon: ShieldAlert },
   { to: "/map", label: "Area Map", icon: Map },
-  { to: "/robots", label: "Robot Simulator", icon: Bot },
+  { to: "/robots", label: "Bison Guide Robot", icon: Bot },
 ] as const;
 
 function RoleSwitch() {
